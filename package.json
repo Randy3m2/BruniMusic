@@ -1,0 +1,15 @@
+{
+  "name": "brunimusic",
+  "version": "0.1.6",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js && node --check autocomplete.js",
+    "test": "node --test autocomplete.test.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.22.1",
+    "ws": "^8.18.3"
+  }
+}

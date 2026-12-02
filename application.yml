@@ -1,0 +1,43 @@
+server:
+  port: 2333
+lavalink:
+  plugins:
+    # Official upstream main snapshot, published 2026-11-13 (Publish #374).
+    - dependency: "dev.lavalink.youtube:youtube-plugin:e41dd95f8bd134b51e75080fb28cc805fecb431a"
+      snapshot: true
+      repository: "https://maven.lavalink.dev/snapshots"
+  server:
+    sources:
+      youtube: false
+      soundcloud: true
+      http: true
+      local: false
+      bandcamp: true
+      twitch: false
+      vimeo: false
+      nico: false
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    clients:
+      - TV
+      - WEB
+      - MUSIC
+      - ANDROID_VR
+      - IOS
+      - WEBEMBEDDED
+    oauth:
+      enabled: true
+      refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
+      skipInitialization: false
+logging:
+  level:
+    root: INFO
+    dev.lavalink.youtube.http.YoutubeOauth2Handler: INFO
+  request:
+    enabled: false
+    includePayload: false
+    includeHeaders: false

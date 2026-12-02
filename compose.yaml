@@ -1,0 +1,20 @@
+services:
+  lavalink:
+    image: ghcr.io/lavalink-devs/lavalink:4.2.2
+    restart: unless-stopped
+    environment:
+      _JAVA_OPTIONS: -Xmx768m
+      LAVALINK_SERVER_PASSWORD: ${LAVALINK_PASSWORD:?Set password in .env}
+      YOUTUBE_REFRESH_TOKEN: ${YOUTUBE_REFRESH_TOKEN:-}
+    volumes:
+      - ./application.yml:/opt/Lavalink/application.yml:ro
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?Set token in .env}
+      GUILD_ID: ${GUILD_ID:-}
+      LAVALINK_PASSWORD: ${LAVALINK_PASSWORD:?Set password in .env}
+      LAVALINK_URL: http://lavalink:2333
+    depends_on:
+      - lavalink
